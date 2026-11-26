@@ -111,8 +111,8 @@ export function TestimonialsSection() {
         {/* Section Header with Rating Summary Bar */}
         <div className="text-center mb-10 space-y-3 max-w-3xl mx-auto">
           {/* Tripadvisor / Verified Rating Pill */}
-          <div className="inline-flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-full border border-stone-200 shadow-2xs text-xs">
-            <div className="flex items-center gap-0.5 text-accent">
+          <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 bg-white px-3.5 py-1.5 rounded-full border border-stone-200 shadow-2xs text-xs">
+            <div className="flex items-center gap-0.5 text-accent shrink-0">
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star key={i} className="w-3.5 h-3.5 fill-accent text-accent" />
               ))}
@@ -160,8 +160,8 @@ export function TestimonialsSection() {
                     <div className="bg-white rounded-2xl border border-stone-200/90 p-6 sm:p-7 flex flex-col justify-between h-full shadow-2xs hover:shadow-md transition-all duration-300 group">
                       <div className="space-y-4">
                         {/* Author Profile Header */}
-                        <div className="flex items-center justify-between gap-3 pb-3.5 border-b border-stone-100">
-                          <div className="flex items-center gap-3">
+                        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 pb-3.5 border-b border-stone-100">
+                          <div className="flex items-center gap-3 min-w-[150px] max-w-full flex-1">
                             {avatarUrl ? (
                               <Image
                                 src={avatarUrl}
@@ -175,7 +175,7 @@ export function TestimonialsSection() {
                                 {item.author.charAt(0)}
                               </div>
                             )}
-                            <div className="min-w-0">
+                            <div className="min-w-0 flex-1">
                               <h3 className="font-heading text-sm font-bold text-stone-900 truncate">
                                 {item.author}
                               </h3>
@@ -188,7 +188,10 @@ export function TestimonialsSection() {
                           </div>
 
                           {/* Star Rating */}
-                          <div className="flex items-center gap-0.5 text-accent shrink-0">
+                          <div
+                            className="flex items-center gap-0.5 text-accent shrink-0"
+                            aria-label={`${item.rating || 5} out of 5 stars`}
+                          >
                             {Array.from({ length: item.rating || 5 }).map((_, s) => (
                               <Star key={s} className="w-3.5 h-3.5 fill-accent text-accent" />
                             ))}
